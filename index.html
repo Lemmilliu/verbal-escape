@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbal Escape · 言途出逃 — 语用解谜英语学习站</title>
+<meta name="description" content="一款密室逃脱式英语语用学习游戏：在英式庄园书房读懂委婉语，在林间小屋识破口语潜台词，在港口驿站辨析四级易混短语。CET-4 → TEM-8。">
+<style>
+:root{
+  --ink:#17130d;--paper:#f3ecdd;--paper2:#e9dfc8;
+  --brass:#c8a45c;--brass2:#a9822f;--brass3:#e6c987;
+  --green:#2c3a30;--green2:#1b241e;
+  --red:#8f3b2c;--line:rgba(200,164,92,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:var(--brass3);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;
+ background:url('assets/hero.jpg') center/cover no-repeat;}
+.hero::before{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(10,8,5,.72) 0%,rgba(10,8,5,.55) 45%,rgba(13,10,6,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:64px;padding-bottom:96px}
+.kicker{letter-spacing:.42em;font-size:13px;color:var(--brass3);text-transform:uppercase}
+h1{font-size:clamp(44px,7.5vw,84px);font-weight:700;letter-spacing:.06em;line-height:1.15;margin:18px 0 6px;
+ color:var(--paper)}
+h1 small{display:block;font-size:clamp(18px,2.6vw,26px);font-weight:400;color:var(--brass3);letter-spacing:.5em;margin-top:10px}
+.tagline{margin-top:22px;font-size:clamp(16px,2.2vw,20px);color:rgba(243,236,221,.92);max-width:640px}
+.tagline b{color:var(--brass3)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:16px 42px;
+ border:1.5px solid var(--brass);border-radius:4px;background:linear-gradient(180deg,rgba(200,164,92,.22),rgba(200,164,92,.08));
+ color:var(--paper);font-size:19px;letter-spacing:.18em;cursor:pointer;transition:.25s}
+.cta:hover{background:var(--brass);color:var(--ink);box-shadow:0 6px 30px rgba(200,164,92,.35)}
+.cta::after{content:"›";font-size:22px}
+.meta{margin-top:14px;font-size:13px;color:rgba(243,236,221,.55);letter-spacing:.12em}
+/* ---------- pain ---------- */
+section{padding:88px 0}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head .en{font-size:12px;letter-spacing:.4em;color:var(--brass3);text-transform:uppercase}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);margin-top:12px;letter-spacing:.08em}
+.sec-head .rule{width:64px;height:1px;background:var(--brass);margin:20px auto 0;position:relative}
+.sec-head .rule::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:var(--brass);background:var(--ink);padding:0 6px}
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pain{background:linear-gradient(180deg,rgba(200,164,92,.07),rgba(200,164,92,.02));
+ border:1px solid var(--line);border-radius:8px;padding:30px 26px}
+.pain .q{font-size:19px;font-weight:700;color:var(--brass3);line-height:1.55}
+.pain p{margin-top:14px;font-size:14.5px;color:rgba(243,236,221,.75)}
+/* ---------- rooms ---------- */
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.room{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+ aspect-ratio:3/4.2;display:flex;align-items:flex-end;background:#0d0a06;transition:.3s}
+.room:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(0,0,0,.55);border-color:var(--brass)}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.room .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.1) 30%,rgba(10,8,5,.9) 100%)}
+.room .info{position:relative;z-index:2;padding:22px}
+.room .no{font-size:11px;letter-spacing:.3em;color:var(--brass3)}
+.room h3{font-size:21px;margin:8px 0 4px;letter-spacing:.05em}
+.room .en{font-size:11.5px;color:rgba(243,236,221,.6);letter-spacing:.14em}
+.room p{margin-top:10px;font-size:13.5px;color:rgba(243,236,221,.82);line-height:1.65}
+.room .skill{display:inline-block;margin-top:12px;font-size:12px;color:var(--brass3);border:1px solid var(--brass2);border-radius:99px;padding:3px 12px;letter-spacing:.1em}
+/* ---------- how ---------- */
+.how{background:var(--green2)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{text-align:center;padding:26px 14px;border:1px solid rgba(200,164,92,.25);border-radius:8px;background:rgba(0,0,0,.18)}
+.step .ic{font-size:26px}
+.step b{display:block;margin-top:12px;font-size:15px;color:var(--brass3);letter-spacing:.06em}
+.step span{display:block;margin-top:6px;font-size:12.5px;color:rgba(243,236,221,.65);line-height:1.6}
+/* ---------- learning ---------- */
+.learning{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.learning h2{text-align:left}
+.learning .lead{font-size:16px;color:rgba(243,236,221,.85)}
+.feat{margin-top:26px;display:grid;gap:14px}
+.feat .f{display:flex;gap:14px;align-items:flex-start}
+.feat .f i{flex:none;width:34px;height:34px;border:1px solid var(--brass2);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:16px;color:var(--brass3)}
+.feat .f b{font-size:15px}
+.feat .f p{font-size:13.5px;color:rgba(243,236,221,.72)}
+.snapshot{background:var(--paper);color:#3d3220;border-radius:12px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.snapshot .hd{font-size:12px;letter-spacing:.3em;color:#8a6a2c;border-bottom:1px solid rgba(138,106,44,.3);padding-bottom:10px}
+.snapshot .row{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px dashed rgba(138,106,44,.25);font-size:14.5px}
+.snapshot .row b{flex:none;width:118px;font-size:14px}
+.snapshot .ok{color:#2e6b46}
+.snapshot .bad{color:var(--red)}
+.snapshot .foot{margin-top:14px;font-size:12.5px;color:#8a6a2c}
+/* ---------- start ---------- */
+.start{text-align:center;background:url('assets/study.jpg') center/cover no-repeat;position:relative}
+.start::before{content:"";position:absolute;inset:0;background:rgba(10,8,5,.82)}
+.start .wrap{position:relative;z-index:2}
+.start h2{font-size:clamp(28px,4vw,44px);letter-spacing:.1em}
+.start p{margin-top:16px;color:rgba(243,236,221,.8);font-size:15.5px}
+.start .cta{margin-top:34px}
+/* ---------- footer ---------- */
+footer{padding:40px 0;border-top:1px solid rgba(200,164,92,.2);font-size:13px;color:rgba(243,236,221,.5);text-align:center;letter-spacing:.06em}
+/* ---------- 设备版本选择弹层 ---------- */
+#devPick{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;
+ padding:24px;background:rgba(9,7,4,.82);backdrop-filter:blur(4px)}
+#devPick.open{display:flex}
+.dpBox{width:min(680px,94vw);border:1px solid var(--line);border-radius:12px;padding:32px 30px 26px;
+ background:linear-gradient(180deg,#1d1811,#14100b);box-shadow:0 30px 90px rgba(0,0,0,.7);position:relative}
+.dpBox .dpEn{font-size:11px;letter-spacing:.34em;color:var(--brass3);padding-right:30px}
+.dpBox h3{font-size:22px;letter-spacing:.06em;margin:8px 0 4px}
+.dpBox .dpSub{font-size:13px;color:rgba(243,236,221,.55)}
+.dpOpts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.dpOpt{text-align:left;padding:20px 18px;border:1px solid rgba(200,164,92,.32);border-radius:9px;
+ background:rgba(200,164,92,.05);cursor:pointer;transition:.2s;color:var(--paper);font-family:inherit}
+.dpOpt:hover{border-color:var(--brass);background:rgba(200,164,92,.13);transform:translateY(-3px)}
+.dpOpt .ic{font-size:30px;line-height:1;position:relative;display:inline-block;width:40px;height:34px;vertical-align:middle}
+.dpOpt[data-mode="mobile"] .ic::before{content:'';position:absolute;left:8px;top:0;width:24px;height:34px;
+ border:2.5px solid var(--brass3);border-radius:5px;background:rgba(200,164,92,.10)}
+.dpOpt[data-mode="mobile"] .ic::after{content:'';position:absolute;left:17px;bottom:3px;width:6px;height:2px;
+ border-radius:2px;background:var(--brass3)}
+.dpOpt[data-mode="desktop"] .ic::before{content:'';position:absolute;left:0;top:1px;width:36px;height:24px;
+ border:2.5px solid var(--brass3);border-radius:4px;background:rgba(200,164,92,.10)}
+.dpOpt[data-mode="desktop"] .ic::after{content:'';position:absolute;left:12px;bottom:0;width:12px;height:9px;
+ border:2.5px solid var(--brass3);border-top:none;border-radius:0 0 2px 2px}
+.dpOpt b{display:block;margin-top:10px;font-size:17px;color:var(--brass3);letter-spacing:.04em}
+.dpOpt span{display:block;margin-top:6px;font-size:12.5px;color:rgba(243,236,221,.65);line-height:1.6}
+.dpOpt em{display:block;margin-top:10px;font-style:normal;font-size:11px;letter-spacing:.06em;
+ color:rgba(243,236,221,.42);border-top:1px dashed rgba(200,164,92,.22);padding-top:8px}
+#dpClose{position:absolute;top:12px;right:14px;background:none;border:0;color:rgba(243,236,221,.5);
+ font-size:22px;cursor:pointer;line-height:1}
+#dpClose:hover{color:var(--brass3)}
+@media(max-width:640px){
+ .dpBox{padding:26px 18px 20px}
+ .dpOpts{grid-template-columns:1fr}
+ .dpOpt{padding:16px 15px;display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center}
+ .dpOpt .ic{grid-row:1/3;font-size:28px}
+ .dpOpt b{margin-top:0}
+ .dpOpt em{display:none}
+}
+@media(max-width:860px){
+ .pains,.rooms{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .learning{grid-template-columns:1fr}
+ section{padding:60px 0}
+}
+/* ---------- 手机竖屏（v29） ---------- */
+@media(max-width:640px){
+ .hero{min-height:88vh}
+ .hero .wrap{padding-top:56px;padding-bottom:72px}
+ .kicker{font-size:11px;letter-spacing:.24em}
+ h1{font-size:clamp(34px,11vw,44px);letter-spacing:.04em}
+ h1 small{font-size:16px;letter-spacing:.36em;margin-top:8px}
+ .tagline{font-size:15.5px;margin-top:18px}
+ .cta{width:min(320px,86vw);justify-content:center;padding:15px 20px;font-size:17px}
+ .meta{font-size:12px;letter-spacing:.06em;line-height:1.7}
+ section{padding:46px 0}
+ .sec-head{margin-bottom:34px}
+ .sec-head h2{letter-spacing:.04em}
+ /* 玩法五格：两列 + 末格跨全宽，不再留孤格 */
+ .step{padding:18px 12px}
+ .step:last-child:nth-child(odd){grid-column:1/-1}
+ /* 密室卡片：高度交给内容决定（aspect-ratio+min-height 组合会反推宽度撑破视口） */
+ .room{aspect-ratio:auto;min-height:0}
+ .room .info{padding:130px 16px 18px}
+ .room .shade{background:linear-gradient(180deg,rgba(10,8,5,.16) 12%,rgba(10,8,5,.9) 100%)}
+ .room h3{font-size:19px}
+ .room p{font-size:13px}
+ /* 出逃笔记：标签与释义上下排，正文不再被挤压 */
+ .snapshot{padding:20px 16px}
+ .snapshot .row{flex-direction:column;gap:3px;padding:11px 0}
+ .snapshot .row b{width:auto}
+ .learning{gap:30px}
+ .feat .f p{font-size:13px}
+ footer{padding:30px 16px;letter-spacing:.02em;line-height:1.8}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="kicker">PRAGMATIC ESCAPE ROOM · 语用解谜</div>
+  <h1>VERBAL ESCAPE<small>言 途 出 逃</small></h1>
+  <p class="tagline">每个单词都认识，连在一起却读不懂？这里有四间上锁的房间——<b>读懂言外之意，才能推门而出。</b></p>
+  <a class="cta" href="#" data-pick>开 始 出 逃</a>
+  <div class="meta">面向 CET-4 → TEM-8 · 免注册 · 建议戴耳机 · 约 7-8 分钟一关</div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="en">WHY · 为什么做这个</div>
+   <h2>语法可以背，弦外之音只能"读懂"</h2>
+   <div class="rule"></div>
+  </div>
+  <div class="pains">
+   <div class="pain">
+    <div class="q">"Would you care to elaborate?"<br>——他到底想不想听我说？</div>
+    <p>书面英语里最委婉的那层意思，恰是阅读理解和真实邮件中最常考、最常用的部分。书房关把委婉语拆给你看。</p>
+   </div>
+   <div class="pain">
+    <div class="q">"I just got caught in the rain."<br>——他真的只是被雨淋了吗？</div>
+    <p>口语里半数的信息藏在潜台词里。木屋关逼你从对白中推断真实意图，不再把客套当字面。</p>
+   </div>
+   <div class="pain">
+    <div class="q">put aside 还是 put away？<br>——四个字母换个介词全变味。</div>
+    <p>四级高频易混短语，靠"选项辨析"而非死记：一句原文、三个含义，选错会告诉你错在哪。</p>
+   </div>
+   <div class="pain">
+    <div class="q">"She entertained doubts."<br>——她"娱乐"了疑虑？</div>
+    <p>最熟悉的词往往藏着最冷僻的意思。六级熟词僻义靠语境线索反推，不是靠背字典——灯塔关把这套推理拆给你看。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="how">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="en">HOW · 玩法机制</div>
+   <h2>逃脱的每一步，都是一次语用推理</h2>
+   <div class="rule"></div>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="ic">🔍</div><b>探查房间</b><span>点击暖金光点的物件，收集藏有关键线索的纸条</span></div>
+   <div class="step"><div class="ic">💬</div><b>读对白</b><span>解锁人物对话，找出字面之下真正想说的话</span></div>
+   <div class="step"><div class="ic">🧩</div><b>解机关锁</b><span>把推断纸条归位到对应意图，或选出短语的真正含义</span></div>
+   <div class="step"><div class="ic">🚪</div><b>开门出逃</b><span>机关解锁，门后是庄园剪影、林间夜雨、海港月色或暴风灯塔</span></div>
+   <div class="step"><div class="ic">📒</div><b>出逃笔记</b><span>自动沉淀本次破译的短语与解析，跨关回看</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="en">FOUR ROOMS · 四间密室</div>
+   <h2>难度递进：从委婉语到熟词僻义</h2>
+   <div class="rule"></div>
+  </div>
+  <div class="rooms">
+   <div class="room">
+    <img src="assets/study.jpg" alt="英式庄园书房">
+    <div class="shade"></div>
+    <div class="info">
+     <div class="no">CASE 01 · 书面委婉语</div>
+     <h3>英式庄园书房</h3>
+     <div class="en">THE STUDY · ★☆☆</div>
+     <p>暴雨之夜的书房里散落着主人的信件。读懂每封信礼貌措辞背后的真实心意，黄铜机关锁才会开启。</p>
+     <span class="skill">refrain from / would rather / 语气与时态</span>
+    </div>
+   </div>
+   <div class="room">
+    <img src="assets/wood.jpg" alt="林间小屋">
+    <div class="shade"></div>
+    <div class="info">
+     <div class="no">CASE 02 · 口语潜台词</div>
+     <h3>林间小屋</h3>
+     <div class="en">THE WOOD CABIN · ★★☆</div>
+     <p>浑身湿透的访客敲响木屋的门。他的每句回答都在回避什么？从三段对白中推断真实意图，才能送客或留人。</p>
+     <span class="skill">回避话题 / 隐瞒事实 / 真实目的</span>
+    </div>
+   </div>
+   <div class="room">
+    <img src="assets/harbour.jpg" alt="港口驿站">
+    <div class="shade"></div>
+    <div class="info">
+     <div class="no">CASE 03 · 短语辨析</div>
+     <h3>港口驿站</h3>
+     <div class="en">HARBOUR STATION · ★★★</div>
+     <p>驿站货舱一夜失窃，台账、罗盘与便签各藏一句四级短语。三道含义辨析全对，储物柜才会打开。</p>
+     <span class="skill">put aside / make out / look into</span>
+    </div>
+   </div>
+   <div class="room">
+    <img src="assets/lighthouse.jpg" alt="暴风灯塔">
+    <div class="shade"></div>
+    <div class="info">
+     <div class="no">CASE 04 · CET-6 熟词僻义</div>
+     <h3>暴风灯塔</h3>
+     <div class="en">THE STORM LIGHTHOUSE · ★★★★</div>
+     <p>暴风夜里灯室落锁，手册上每个熟词都不是你以为的意思。先在句子里找语境线索，再识破熟词僻义的陷阱，灯才会亮、门才会开。</p>
+     <span class="skill">entertain / exercise / minute</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="learning">
+   <div>
+    <div class="sec-head" style="text-align:left">
+     <div class="en">LEARNING DESIGN · 学习设计</div>
+     <h2>不只是游戏，是一套训练系统</h2>
+    </div>
+    <div class="feat">
+     <div class="f"><i>✕</i><div><b>分级错误反馈</b><p>答错 1 次温和引导重读原文，2 次高亮关键搭配并给出人话解析，3 次起提示键开始闪烁——错得越多，扶得越多。</p></div></div>
+     <div class="f"><i>💡</i><div><b>三级递进提示</b><p>每关 3 次提示机会：先指方向，再给策略，最后才点破，保住思考的乐趣。</p></div></div>
+     <div class="f"><i>🏅</i><div><b>掌握徽章与结算复盘</b><p>一次归位＝✓扎实掌握；曾答错＝⚠标记。结算页列出全部主次考点与答错统计。</p></div></div>
+     <div class="f"><i>📒</i><div><b>跨关知识库</b><p>破译过的短语自动进入"出逃笔记"，按关卡分组沉淀，随时回看复习。</p></div></div>
+     <div class="f"><i>🎲</i><div><b>防背答案设计</b><p>纸条顺序、槽位、选项每次进入都会打乱；未归位槽位不显示答案——必须真懂，不能硬背。</p></div></div>
+    </div>
+   </div>
+   <div class="snapshot">
+    <div class="hd">ESCAPE NOTE · 出逃笔记（节选）</div>
+    <div class="row"><b>refrain from</b><span class="ok">克制 oneself from doing＝控制自己不做某事</span></div>
+    <div class="row"><b>avoid the topic</b><span class="ok">回避话题 → 拒绝回答＝话题敏感、刻意隐瞒</span></div>
+    <div class="row"><b>put aside</b><span class="ok">搁置一旁、留出待处理 ≠ put away 收好收纳</span></div>
+    <div class="row"><b>make out</b><span class="ok">辨认、看清 ≠ make up 编造、组成</span></div>
+    <div class="row"><b>Would you care to…?</b><span class="bad">⚠ 曾答错 1 次 — care to＝愿意（礼貌邀请），不是"在乎"</span></div>
+    <div class="foot">结算统计：答错 3 次 · 提示使用 1/3 · 🏅 书房徽章已点亮</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="start">
+ <div class="wrap">
+  <div class="kicker">READY · 钥匙已经备好</div>
+  <h2>现在，从书房开始出逃</h2>
+  <p>约 30 分钟通全部四关 · 进度自动保存 · 无需注册与下载</p>
+  <a class="cta" href="#" data-pick>开 始 出 逃</a>
+ </div>
+</section>
+
+<footer>
+ VERBAL ESCAPE · 言途出逃 — AI 辅助语言学习课程单元项目（P3 网站制作）· 语用学 × 解谜游戏 × 人机共创
+</footer>
+
+
+<!-- 设备版本选择 -->
+<div id="devPick" role="dialog" aria-modal="true" aria-label="选择使用设备版本">
+ <div class="dpBox">
+  <button id="dpClose" aria-label="关闭">✕</button>
+  <div class="dpEn">CHOOSE YOUR SCREEN · 选择体验版本</div>
+  <h3>你打算用什么设备出逃？</h3>
+  <div class="dpSub">两个版本内容完全相同，只是画面布局针对屏幕做了优化。</div>
+  <div class="dpOpts">
+   <button class="dpOpt" data-mode="mobile">
+    <div class="ic" aria-hidden="true"></div>
+    <b>手机横屏版</b>
+    <span>针对手机屏幕优化：控件更紧凑、热点更大更好点。进入后请把手机横过来握持。</span>
+    <em>竖着拿会提示你旋转屏幕</em>
+   </button>
+   <button class="dpOpt" data-mode="desktop">
+    <div class="ic" aria-hidden="true"></div>
+    <b>平板 / 电脑版</b>
+    <span>标准大屏布局，画面更开阔。鼠标、触控板、手指点按均可操作。</span>
+    <em>平板横屏或电脑全屏体验最佳</em>
+   </button>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+ var mask=document.getElementById('devPick');
+ function open(){mask.classList.add('open')}
+ function close(){mask.classList.remove('open')}
+ document.querySelectorAll('[data-pick]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();open()});
+ });
+ document.getElementById('dpClose').addEventListener('click',close);
+ mask.addEventListener('click',function(e){if(e.target===mask)close()});
+ mask.querySelectorAll('.dpOpt').forEach(function(b){
+  b.addEventListener('click',function(){
+   var m=b.getAttribute('data-mode');
+   try{localStorage.setItem('ve_mode',m)}catch(_){/*隐私模式忽略*/}
+   /* 托管站需要 sharecode 才能访问，站内跳转必须原样带过去，否则跳过去是 403 */
+   var sc='';
+   try{sc=new URLSearchParams(location.search).get('sharecode')||''}catch(_){}
+   location.href='play.html?mode='+m+(sc?'&sharecode='+encodeURIComponent(sc):'');
+  });
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
